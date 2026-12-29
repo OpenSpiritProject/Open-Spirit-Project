@@ -3,7 +3,7 @@
 Bem-vindo ao repositório oficial da **Open Spirit Project**. Aqui estão hospedados o código-fonte e os instaladores (.apk) da nossa coleção de livros digitais bilíngues (**Português / Inglês**) sobre a história dos sistemas operacionais.
 
 ## 🌐 Acessar a Loja Oficial
-👉 **[Abrir Open Spirit Store](https://github.io)**
+👉 **[Abrir Open Spirit Store](https://openspiritproject.github.io/Open-Spirit-Project/)**
 
 ## 📚 Aplicativos Disponíveis
 * **History Of MacOS | iPhone** — Do Macintosh System 1 ao Apple Silicon e iOS
