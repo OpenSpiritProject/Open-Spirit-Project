@@ -1,0 +1,320 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Open Spirit Project — Store</title>
+  <style>
+    :root {
+      --bg: #000000;
+      --card: #1c1c1e;
+      --card-hover: #2c2c2e;
+      --text: #ffffff;
+      --subtext: #8e8e93;
+      --accent: #0a84ff;
+      --btn-bg: #2c2c2e;
+      --border: #2c2c2e;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      font-family: -apple-system, BlinkMacSystemFont, "SF Pro Display", "Segoe UI", Roboto, sans-serif;
+    }
+
+    body {
+      background-color: var(--bg);
+      color: var(--text);
+      padding: 20px 16px 60px;
+      max-width: 820px;
+      margin: 0 auto;
+    }
+
+    header {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-end;
+      border-bottom: 1px solid var(--border);
+      padding-bottom: 14px;
+      margin-bottom: 24px;
+    }
+
+    .brand-tag {
+      font-size: 12px;
+      font-weight: 700;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: var(--subtext);
+      margin-bottom: 4px;
+    }
+
+    h1 {
+      font-size: 30px;
+      font-weight: 800;
+      letter-spacing: -0.02em;
+    }
+
+    .badge-oss {
+      background: #1c1c1e;
+      color: #30d158;
+      border: 1px solid #30d15844;
+      font-size: 11px;
+      font-weight: 600;
+      padding: 5px 10px;
+      border-radius: 999px;
+      text-decoration: none;
+    }
+
+    .featured-card {
+      background: linear-gradient(145deg, #1c2838 0%, #12161f 100%);
+      border: 1px solid #2c3a4e;
+      border-radius: 22px;
+      padding: 24px;
+      margin-bottom: 30px;
+      box-shadow: 0 12px 30px rgba(0, 0, 0, 0.5);
+    }
+
+    .featured-label {
+      color: var(--accent);
+      font-size: 12px;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      margin-bottom: 6px;
+    }
+
+    .featured-card h2 {
+      font-size: 24px;
+      font-weight: 700;
+      margin-bottom: 8px;
+    }
+
+    .featured-card p {
+      color: #d1d1d6;
+      font-size: 14px;
+      line-height: 1.5;
+      margin-bottom: 16px;
+    }
+
+    .featured-meta {
+      display: flex;
+      gap: 10px;
+      flex-wrap: wrap;
+      font-size: 12px;
+      color: var(--subtext);
+    }
+
+    .featured-meta span {
+      background: rgba(255, 255, 255, 0.08);
+      padding: 4px 10px;
+      border-radius: 8px;
+    }
+
+    .section-title {
+      font-size: 20px;
+      font-weight: 700;
+      margin-bottom: 14px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    .section-title span {
+      font-size: 13px;
+      color: var(--subtext);
+      font-weight: 400;
+    }
+
+    .app-list {
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+
+    .app-item {
+      background: var(--card);
+      border-radius: 18px;
+      padding: 14px 16px;
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      transition: background 0.2s;
+    }
+
+    .app-item:hover {
+      background: var(--card-hover);
+    }
+
+    .app-icon {
+      width: 60px;
+      height: 60px;
+      border-radius: 14px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 26px;
+      font-weight: 800;
+      flex-shrink: 0;
+      box-shadow: 0 4px 12px rgba(0, 0, 0, 0.35);
+    }
+
+    .icon-apple { background: linear-gradient(135deg, #3a3a3c, #1c1c1e); color: #fff; border: 1px solid #48484a; }
+    .icon-android { background: linear-gradient(135deg, #1b4332, #081c15); color: #3ddc84; border: 1px solid #3ddc8444; }
+    .icon-linux { background: linear-gradient(135deg, #3d2c0a, #1c1404); color: #f5b419; border: 1px solid #f5b41944; }
+    .icon-bsd { background: linear-gradient(135deg, #4a0e0e, #240505); color: #ff453a; border: 1px solid #ff453a44; }
+    .icon-win { background: linear-gradient(135deg, #003566, #001d3d); color: #00a4ef; border: 1px solid #00a4ef44; }
+
+    .app-info {
+      flex: 1;
+      min-width: 0;
+    }
+
+    .app-name {
+      font-size: 16px;
+      font-weight: 600;
+      color: var(--text);
+      margin-bottom: 3px;
+    }
+
+    .app-desc {
+      font-size: 13px;
+      color: var(--subtext);
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .app-tags {
+      font-size: 11px;
+      color: #636366;
+      margin-top: 4px;
+    }
+
+    .btn-get {
+      background: var(--btn-bg);
+      color: var(--accent);
+      text-decoration: none;
+      font-size: 14px;
+      font-weight: 700;
+      padding: 7px 18px;
+      border-radius: 999px;
+      letter-spacing: 0.03em;
+      transition: all 0.2s;
+      flex-shrink: 0;
+    }
+
+    .btn-get:hover {
+      background: var(--accent);
+      color: #ffffff;
+    }
+
+    footer {
+      margin-top: 42px;
+      padding-top: 20px;
+      border-top: 1px solid var(--border);
+      text-align: center;
+      color: var(--subtext);
+      font-size: 12px;
+      line-height: 1.6;
+    }
+
+    footer a {
+      color: var(--accent);
+      text-decoration: none;
+    }
+
+    footer strong {
+      color: #d1d1d6;
+    }
+  </style>
+</head>
+<body>
+
+  <header>
+    <div>
+      <div class="brand-tag">OPEN SPIRIT PROJECT</div>
+      <h1>Store</h1>
+    </div>
+    <a href="https://github.com" target="_blank" class="badge-oss">Apache-2.0 • GitHub</a>
+  </header>
+
+  <section class="featured-card">
+    <div class="featured-label">Coleção Oficial</div>
+    <h2>History of OS Books</h2>
+    <p>
+      Explore a evolução dos maiores sistemas operacionais do mundo em livros digitais leves, bilíngues (Português e Inglês) e 100% código aberto.
+    </p>
+    <div class="featured-meta">
+      <span>📱 Android APK</span>
+      <span>🌐 PT-BR / EN</span>
+      <span>📖 Código Humanizado</span>
+    </div>
+  </section>
+
+  <div class="section-title">
+    Aplicativos Disponíveis
+    <span>5 apps</span>
+  </div>
+
+  <section class="app-list">
+
+    <div class="app-item">
+      <div class="app-icon icon-apple"></div>
+      <div class="app-info">
+        <div class="app-name">History Of MacOS | iPhone</div>
+        <div class="app-desc">Do Macintosh System 1 ao Apple Silicon e iOS</div>
+        <div class="app-tags">v1.1 • APK • PT / EN</div>
+      </div>
+      <a href="History_Of_MacOS_iPhone_v2.apk" download class="btn-get">OBTER</a>
+    </div>
+
+    <div class="app-item">
+      <div class="app-icon icon-android">🤖</div>
+      <div class="app-info">
+        <div class="app-name">History-Of-Android</div>
+        <div class="app-desc">Da Android Inc. e era dos doces ao Kernel Linux</div>
+        <div class="app-tags">v1.1 • APK • PT / EN</div>
+      </div>
+      <a href="History_Of_Android_v2.apk" download class="btn-get">OBTER</a>
+    </div>
+
+    <div class="app-item">
+      <div class="app-icon icon-linux">🐧</div>
+      <div class="app-info">
+        <div class="app-name">History Of Linux</div>
+        <div class="app-desc">Linus Torvalds, GNU/GPL, servidores e Proton</div>
+        <div class="app-tags">v1.0 • APK • PT / EN</div>
+      </div>
+      <a href="History_Of_Linux.apk" download class="btn-get">OBTER</a>
+    </div>
+
+    <div class="app-item">
+      <div class="app-icon icon-bsd">😈</div>
+      <div class="app-info">
+        <div class="app-name">History Of FreeBSD</div>
+        <div class="app-desc">Berkeley UNIX, ZFS, Jails e licença BSD</div>
+        <div class="app-tags">v1.0 • APK • PT / EN</div>
+      </div>
+      <a href="History_Of_FreeBSD.apk" download class="btn-get">OBTER</a>
+    </div>
+
+    <div class="app-item">
+      <div class="app-icon icon-win">⊞</div>
+      <div class="app-info">
+        <div class="app-name">History Of Windows</div>
+        <div class="app-desc">Do MS-DOS e Windows 95 à arquitetura NT e Win 11</div>
+        <div class="app-tags">v1.0 • APK • PT / EN</div>
+      </div>
+      <a href="History_Of_Windows.apk" download class="btn-get">OBTER</a>
+    </div>
+
+  </section>
+
+  <footer>
+    <p><strong>© 2026 Open Spirit Project (MaskOfQuiet).</strong> Licença <a href="https://github.com" target="_blank">Apache-2.0</a>.</p>
+    <p>Código-fonte aberto: modificações e projetos derivados devem manter os créditos originais ao autor.</p>
+  </footer>
+
+</body>
+</html>
